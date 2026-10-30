@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéPortal</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- Cabecera y menú de navegación -->
+<header class="cabecera">
+    <a href="#" class="logo">
+        <span class="pokeball"></span>
+        <span>Poké<span class="logo-rojo">Portal</span></span>
+    </a>
+</header>
+
+<!-- Contenido principal -->
+<main class="principal">
+
+    <!-- Presentación de PokéPortal -->
+    <section class="presentacion">
+        <span class="linea-roja"></span>
+
+        <p class="etiqueta">TU AVENTURA EMPIEZA AQUÍ</p>
+
+        <h1>
+            Bienvenido a<br>
+            Poké<span class="texto-rojo">Portal</span>
+        </h1>
+
+        <h2>Tu colección Pokémon, a tu manera.</h2>
+
+        <p class="descripcion">
+            Inicia sesión o crea tu cuenta para gestionar tus cartas,
+            descubrir las últimas noticias y organizar tu colección.
+        </p>
+
+        <!-- Elemento decorativo -->
+        <div class="pokeball-grande">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Formulario de inicio de sesión -->
+    <section class="zona-login">
+
+        <div class="tarjeta-login">
+
+            <div class="pokeball-login">
+                <span></span>
+            </div>
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="subtitulo">
+                Accede a tu cuenta para continuar.
+            </p>
+
+            <form action="#" method="post">
+
+                <div class="campo">
+                    <label for="usuario">Nombre de usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Introduce tu usuario"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Introduce tu contraseña"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton boton-rojo">
+                    Iniciar sesión →
+                </button>
+
+            </form>
+
+            <div class="separador">
+                <span>¿Aún no tienes cuenta?</span>
+            </div>
+
+            <a href="#" class="boton boton-blanco">
+                Registrarse
+            </a>
+
+            <p class="mensaje-inferior">
+                ¡Tu próxima aventura te está esperando!
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Características de la página -->
+<section class="caracteristicas">
+
+    <article class="caracteristica">
+        <span class="icono">▤</span>
+        <div>
+            <h3>Gestiona tus cartas</h3>
+            <p>Añade, edita y organiza tu colección.</p>
+        </div>
+    </article>
+
+    <article class="caracteristica">
+        <span class="icono">▣</span>
+        <div>
+            <h3>Noticias Pokémon</h3>
+            <p>Mantente al día de las novedades.</p>
+        </div>
+    </article>
+
+    <article class="caracteristica">
+        <span class="icono">♧</span>
+        <div>
+            <h3>Tu colección</h3>
+            <p>Organiza tus cartas a tu manera.</p>
+        </div>
+    </article>
+
+</section>
+
+<!-- Pie de página -->
+<footer class="pie">
+    <p>PokéPortal · Tu colección Pokémon</p>
+</footer>
+
+</body>
+</html>
