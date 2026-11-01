@@ -1,27 +1,48 @@
-# PokéPortal 
+# 🎴 PokéPortal
 
-**Autor:** Víctor Josue Cedeño Vargas
+![Estado](https://img.shields.io/badge/estado-en%20desarrollo-blue)
 
-## Descripción del proyecto
+## 📌 Descripción
 
-PokéPortal es una página web inspirada en el universo Pokémon. Su objetivo es ofrecer una interfaz desde la que los usuarios puedan acceder a su cuenta o registrarse para, en el futuro, gestionar su colección de cartas y consultar noticias relacionadas con Pokémon.
+PokéPortal es una aplicación web inspirada en el universo Pokémon, desarrollada como proyecto académico para practicar el desarrollo de aplicaciones web del lado del servidor.
 
-El diseño utiliza una paleta de colores inspirada en Pokémon, con predominio del blanco y detalles en rojo. Además, la página está adaptada para visualizarse correctamente en ordenadores, tabletas y móviles.
+La plataforma permitirá a los usuarios registrarse, iniciar sesión y crear, consultar, modificar y eliminar sus propias cartas Pokémon. También contará con una sección de noticias para mantenerse informado sobre las novedades de la plataforma.
 
-## Tecnologías utilizadas
+Además, dispondrá de un panel de administración desde el que se podrán gestionar los usuarios, bloquear cuentas, supervisar las cartas publicadas y administrar las noticias.
 
-- **HTML5:** estructura y contenido de la página.
-- **CSS3:** estilos, colores, distribución de los elementos y diseño responsive.
+El objetivo es desarrollar una aplicación web dinámica que integre gestión de usuarios, operaciones CRUD, bases de datos y control de acceso mediante roles.
 
-## Instrucciones de puesta en marcha
+## 🛠️ Tecnologías
 
-1. Descargar o copiar los archivos del proyecto en una carpeta.
-2. Comprobar que `index.html` y `estilos.css` se encuentran en la misma carpeta.
-3. Si se utiliza la imagen de Pikachu, colocarla dentro de la carpeta `img` con el nombre `pikachu.png`.
-4. Abrir el archivo `index.html` directamente en un navegador web.
+- HTML5
+- CSS3
+- PHP
+- MySQL
+- Git y GitHub
 
-No es necesario instalar dependencias ni configurar un servidor para visualizar la página, ya que está desarrollada con HTML y CSS.
+## 🚀 Instalación y puesta en marcha
 
-## Estado del proyecto
+Para ejecutar el proyecto en un entorno local, sigue estos pasos:
 
-Actualmente, la página incluye la interfaz de inicio de sesión, el acceso visual al registro y una sección informativa. Los formularios todavía no tienen funcionalidad de autenticación ni registro de usuarios.
+1. Descarga o clona el repositorio.
+2. Instala y configura un entorno de servidor local compatible con PHP y MySQL, como XAMPP.
+3. Coloca los archivos del proyecto en el directorio correspondiente del servidor local.
+4. Configura la conexión con la base de datos mediante el archivo de configuración.
+5. Crea la base de datos e importa el archivo `sql/bbdd.sql` cuando esté disponible.
+6. Comprueba que la estructura de carpetas y los archivos necesarios estén en su ubicación correcta.
+7. Inicia el servidor web y el servicio de base de datos.
+8. Abre el proyecto desde el navegador utilizando la dirección local correspondiente.
+
+*Nota: las instrucciones definitivas se actualizarán cuando se complete la estructura del proyecto.*
+
+## 📂 Estructura del proyecto
+
+La estructura definitiva de carpetas se documentará a medida que avance el desarrollo.
+
+## 📋 Estado del proyecto
+
+PokéPortal se encuentra actualmente en desarrollo. Las funcionalidades se implementarán progresivamente a lo largo de los cuatro sprints establecidos para la práctica.
+
+## 👨‍💻 Autor
+
+Víctor Josue Cedeño Vargas
