@@ -1,0 +1,362 @@
+/* Página principal del usuario de PokéPortal */
+:root {
+    --rojo: #e53935;
+    --rojo-oscuro: #bd2929;
+    --amarillo: #ffde00;
+    --texto: #202431;
+    --texto-secundario: #687083;
+    --borde: #d9dde5;
+    --fondo: #f5f6f9;
+    --blanco: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+    margin: 0;
+    color: var(--texto);
+    background: var(--fondo);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera {
+    min-height: 82px;
+    padding: 14px 5.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.logo-rojo { color: var(--rojo); }
+
+.pokeball {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: inline-block;
+    border: 3px solid var(--texto);
+    border-radius: 50%;
+    background: linear-gradient(to bottom, var(--rojo) 0 46%, var(--texto) 46% 55%, #fff 55% 100%);
+}
+
+.pokeball::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 50%;
+    left: 50%;
+    border: 3px solid var(--texto);
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(14px, 2.2vw, 30px);
+    font-size: .94rem;
+    font-weight: 700;
+}
+
+.enlace-nav, .boton-desplegable {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 0;
+    border: 0;
+    color: #454b5a;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.enlace-nav:hover, .boton-desplegable:hover { color: var(--rojo); }
+.enlace-nav.activo { color: var(--rojo); }
+
+.desplegable { position: relative; }
+
+.flecha { font-size: .8rem; }
+
+.submenu {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 3px);
+    left: -16px;
+    width: 210px;
+    display: none;
+    padding: 7px;
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--rojo);
+    border-radius: 0 0 12px 12px;
+    background: var(--blanco);
+    box-shadow: 0 12px 28px rgba(32, 36, 49, .13);
+}
+
+.desplegable:hover .submenu,
+.desplegable:focus-within .submenu { display: block; }
+
+.submenu a {
+    display: block;
+    padding: 10px 11px;
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.submenu a:hover, .submenu a:focus {
+    color: var(--rojo-oscuro);
+    background: #fff1f0;
+    outline: none;
+}
+
+.enlace-cerrar {
+    padding: 10px 14px;
+    border: 1px solid #f0b7b5;
+    border-radius: 9px;
+    color: var(--rojo-oscuro);
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+
+.enlace-cerrar:hover { color: #fff; background: var(--rojo); }
+
+.contenido {
+    width: min(1100px, 89%);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    padding: 34px 0;
+}
+
+.bienvenida {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    border: 2px solid var(--texto);
+    border-radius: 18px;
+    background: var(--blanco);
+    box-shadow: 8px 8px 0 var(--amarillo);
+}
+
+.bienvenida-cabecera {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 28px;
+    border-bottom: 2px solid var(--texto);
+    background: #fff8cf;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--texto);
+    border-radius: 50%;
+    background: var(--rojo);
+}
+
+.bienvenida-contenido {
+    min-height: 350px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 30px;
+    padding: 38px 7%;
+}
+
+.texto-bienvenida { max-width: 570px; }
+
+.saludo {
+    margin: 0 0 10px;
+    color: var(--rojo-oscuro);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.nombre-usuario { color: var(--texto); }
+
+.texto-bienvenida h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 4.5vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -2px;
+}
+
+.texto-bienvenida h1 span { color: var(--rojo); }
+
+.descripcion {
+    max-width: 480px;
+    margin: 20px 0 25px;
+    color: var(--texto-secundario);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.boton-principal {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 18px;
+    border: 2px solid var(--texto);
+    border-radius: 9px;
+    color: var(--texto);
+    background: var(--amarillo);
+    font-weight: 800;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.boton-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 var(--texto);
+}
+
+.ilustracion-pokedex {
+    position: relative;
+    min-height: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pokedex {
+    width: 205px;
+    padding: 0 13px 15px;
+    overflow: hidden;
+    border: 3px solid var(--texto);
+    border-radius: 15px;
+    background: var(--rojo);
+    box-shadow: 7px 7px 0 rgba(32, 36, 49, .13);
+    transform: rotate(3deg);
+}
+
+.pokedex-superior {
+    height: 51px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid rgba(32, 36, 49, .25);
+}
+
+.luz { display: block; width: 10px; height: 10px; border: 2px solid var(--texto); border-radius: 50%; }
+.luz-grande { width: 27px; height: 27px; border: 3px solid var(--texto); background: #75d7ed; box-shadow: inset 0 0 0 4px #fff; }
+.luz-roja { background: #ff7771; }
+.luz-amarilla { background: var(--amarillo); }
+.luz-verde { background: #7edb8c; }
+
+.pantalla {
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    border: 3px solid var(--texto);
+    border-radius: 7px;
+    background: #e6f2d7;
+}
+
+.pantalla-linea { width: 65%; height: 5px; border-radius: 5px; background: #b3c6a4; }
+.pantalla-linea.corta { width: 38%; }
+.pantalla-circulo {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--texto);
+    border-radius: 50%;
+    color: var(--texto);
+    background: var(--amarillo);
+    font-size: 1.7rem;
+}
+
+.pokedex-inferior { display: flex; justify-content: center; gap: 8px; padding-top: 12px; }
+.pokedex-inferior span { width: 27px; height: 5px; border-radius: 5px; background: var(--texto); }
+.decoracion { position: absolute; color: var(--amarillo); -webkit-text-stroke: 1px var(--texto); }
+.decoracion-uno { top: 20px; right: 14%; font-size: 2.4rem; }
+.decoracion-dos { bottom: 17px; left: 10%; font-size: 2rem; }
+
+.bienvenida-pie {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 12px 28px;
+    border-top: 2px solid var(--texto);
+    color: var(--texto-secundario);
+    font-size: .82rem;
+}
+.bienvenida-pie strong { color: var(--rojo); }
+
+.pie {
+    min-height: 62px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 5.5%;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-secundario);
+    background: #fff;
+    font-size: .8rem;
+}
+.pie p { margin: 0; }
+.pie strong { color: var(--texto); }
+.separador { padding: 0 5px; color: var(--rojo); }
+
+@media (max-width: 900px) {
+    .cabecera { align-items: flex-start; flex-direction: column; gap: 12px; padding: 16px 5%; }
+    .navegacion { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 10px 22px; }
+    .contenido { width: 90%; }
+    .bienvenida-contenido { padding: 32px 5%; gap: 10px; }
+    .pokedex { width: 180px; }
+}
+
+@media (max-width: 620px) {
+    .navegacion { gap: 7px 16px; font-size: .88rem; }
+    .enlace-cerrar { padding: 7px 10px; }
+    .contenido { padding: 25px 0 30px; }
+    .bienvenida { box-shadow: 5px 5px 0 var(--amarillo); }
+    .bienvenida-cabecera { padding: 10px 17px; font-size: .62rem; }
+    .bienvenida-contenido { grid-template-columns: 1fr; padding: 28px 22px 20px; }
+    .texto-bienvenida h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+    .ilustracion-pokedex { min-height: 205px; }
+    .pokedex { width: 170px; }
+    .bienvenida-pie { flex-wrap: wrap; gap: 8px 20px; padding: 12px 17px; }
+    .pie { flex-direction: column; align-items: flex-start; gap: 5px; }
+}
