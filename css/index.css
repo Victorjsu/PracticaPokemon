@@ -29,60 +29,27 @@ font: inherit;
 CABECERA Y NAVEGACIÓN
 ============================== */
 
-.cabecera {
-min-height: 82px;
-padding: 16px 6%;
-display: flex;
-justify-content: center;
-align-items: center;
-gap: 25px;
-background-color: #FFFFFF;
-border-bottom: 1px solid  #E1E4EB;
+
+.cabecera-index {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 82px;
+    padding: 14px 5.5%;
+    gap: 30px;
+    background: #fff;
+    border-bottom: 1px solid #d9dde5;
+    box-sizing: border-box;
 }
 
-.logo {
-display: flex;
-align-items: center;
-gap: 12px;
-font-size: 1.8rem;
-font-weight: bold;
+.cabecera-index .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.logo-rojo {
-color: #E53935;
-}
 
-/* Poké Ball del logotipo */
-
-.pokeball {
-width: 42px;
-height: 42px;
-flex-shrink: 0;
-position: relative;
-display: flex;
-justify-content: center;
-align-items: center;
-border: 3px solid var(--texto);
-border-radius: 50%;
-background: linear-gradient(
-to bottom,
-#E53935 0%,
-#E53935 47%,
-#202431 47%,
-#202431 54%,
-#FFFFFF 54%,
-#FFFFFF 100%
-);
-}
-
-.pokeball::after {
-content: "";
-width: 12px;
-height: 12px;
-background-color: #FFFFFF;
-border: 3px solid #202431;
-border-radius: 50%;
-}
 
 
 /* ==============================
@@ -399,17 +366,6 @@ font-size: 1rem;
 margin: 0;
 color: #687083;
 font-size: 0.9rem;
-}
-
-/* ==============================
-PIE DE PÁGINA
-============================== */
-
-.pie {
-padding: 18px 20px;
-color: #687083;
-font-size: 0.85rem;
-text-align: center;
 }
 
 /* ==============================

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio | PokéPortal</title>
+    <link rel="stylesheet" href="../css/estructura.css">
     <link rel="stylesheet" href="../css/usuario.css">
 </head>
 <body>
@@ -29,11 +30,19 @@
                     </div>
                 </div>
 
-                <a class="enlace-nav" href="noticias.php">Noticias</a>
+                <div class="desplegable">
+                    <button class="boton-desplegable" type="button" aria-haspopup="true">
+                        Noticias <span class="flecha" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="noticias.php">Ver noticias</a>
+                        <a href="subir_noticia.php">Subir noticias</a>
+                    </div>
+                </div>
                 
                 <a class="enlace-nav" href="gestionar_user.php">Gestionar usuario</a>
 
-                <a class="enlace-cerrar" href="cerrar-sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
+                <a class="enlace-cerrar" href="cerrar_sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
             </nav>
         </header>
 
@@ -83,8 +92,8 @@
         </main>
 
         <footer class="pie">
-            <p><strong>PokéPortal</strong> <span class="separador">·</span> Tu espacio para gestionar y descubrir cartas Pokémon.</p>
-            <p>© 2026 PokéPortal</p>
+            <p><strong>PokéPortal</strong> · Tu colección Pokémon, a tu manera.</p>
+            <p>© 2026 PokéPortal. Proyecto educativo DAW.</p>
         </footer>
     </div>
 </body>

@@ -1,145 +1,61 @@
 <!DOCTYPE html>
-
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéPortal</title>
-    <link rel="stylesheet" href="css/index.css">
+    <title>Iniciar sesión | PokéPortal</title>
+    <link rel="stylesheet" href="../css/estructura.css">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
-<body>
 
-<!-- Cabecera y menú de navegación -->
-<header class="cabecera">
-    <a href="#" class="logo">
-        <span class="pokeball"></span>
-        <span>Poké<span class="logo-rojo">Portal</span></span>
-    </a>
-</header>
-
-<!-- Contenido principal -->
-<main class="principal">
-
-    <!-- Presentación de PokéPortal -->
-    <section class="presentacion">
-        <span class="linea-roja"></span>
-
-        <p class="etiqueta">TU AVENTURA EMPIEZA AQUÍ</p>
-
-        <h1>
-            Bienvenido a<br>
-            Poké<span class="texto-rojo">Portal</span>
-        </h1>
-
-        <h2>Tu colección Pokémon, a tu manera.</h2>
-
-        <p class="descripcion">
-            Inicia sesión o crea tu cuenta para gestionar tus cartas,
-            descubrir las últimas noticias y organizar tu colección.
-        </p>
-
-        <!-- Elemento decorativo -->
-        <div class="pokeball-grande">
-            <span></span>
-        </div>
-    </section>
-
-    <!-- Formulario de inicio de sesión -->
-    <section class="zona-login">
-
-        <div class="tarjeta-login">
-
-            <div class="pokeball-login">
-                <span></span>
+<body class="pagina-login">
+    <header class="cabecera-index">
+        <a href="index.php" class="logo" aria-label="PokéPortal, inicio">
+            <span class="pokeball" aria-hidden="true"></span>
+            <span>Poké<span class="logo-rojo">Portal</span></span>
+        </a>
+    </header>
+    <main class="contenedor-login">
+        <section class="panel-login">
+            <div class="cabecera-login">
+                <span class="etiqueta-login">QUÉ BUENO TENERTE DE VUELTA</span>
+                <h1>Inicia sesión</h1>
+                <p>Accede a tu cuenta y continúa disfrutando de tu colección Pokémon.</p>
             </div>
-
-            <h2>Iniciar sesión</h2>
-
-            <p class="subtitulo">
-                Accede a tu cuenta para continuar.
-            </p>
-
-            <form action="#" method="post">
-
-                <div class="campo">
-                    <label for="usuario">Nombre de usuario</label>
-                    <input
-                        type="text"
-                        id="usuario"
-                        name="usuario"
-                        placeholder="Introduce tu usuario"
-                        required
-                    >
+            <form class="formulario-login" action="login.php" method="post">
+                <div class="campo-login">
+                    <label for="nombre_usuario">Nombre de usuario o correo electrónico</label>
+                    <input type="text" id="nombre_usuario" name="nombre_usuario"
+                        placeholder="Ej. Entrenador25 o nombre@ejemplo.com" autocomplete="username" required>
                 </div>
-
-                <div class="campo">
-                    <label for="contrasena">Contraseña</label>
-                    <input
-                        type="password"
-                        id="contrasena"
-                        name="contrasena"
-                        placeholder="Introduce tu contraseña"
-                        required
-                    >
+                <div class="campo-login">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Introduce tu contraseña"
+                        autocomplete="current-password" required>
                 </div>
-
-                <button type="submit" class="boton boton-rojo">
-                    Iniciar sesión →
-                </button>
-
+                <button class="boton-login" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
             </form>
-
-            <div class="separador">
-                <span>¿Aún no tienes cuenta?</span>
+            <p class="enlace-registro">¿Todavía no tienes una cuenta? <a href="registro.php">Crea una cuenta</a></p>
+        </section>
+        <aside class="decoracion-login" aria-label="Bienvenida de nuevo a PokéPortal">
+            <div class="circulo-decorativo circulo-uno"></div>
+            <div class="circulo-decorativo circulo-dos"></div>
+            <div class="pokeball-grande" aria-hidden="true"><span></span></div>
+            <span class="estrella estrella-uno" aria-hidden="true">✦</span>
+            <span class="estrella estrella-dos" aria-hidden="true">✧</span>
+            <div class="texto-decorativo">
+                <p>TU AVENTURA TE ESPERA</p>
+                <h2>Vuelve a tu mundo Pokémon.</h2>
+                <span>Consulta tu colección, descubre noticias y sigue completando tu Pokédex.</span>
             </div>
-
-            <a href="#" class="boton boton-blanco">
-                Registrarse
-            </a>
-
-            <p class="mensaje-inferior">
-                ¡Tu próxima aventura te está esperando!
-            </p>
-
-        </div>
-
-    </section>
-
-</main>
-
-<!-- Características de la página -->
-<section class="caracteristicas">
-
-    <article class="caracteristica">
-        <span class="icono">▤</span>
-        <div>
-            <h3>Gestiona tus cartas</h3>
-            <p>Añade, edita y organiza tu colección.</p>
-        </div>
-    </article>
-
-    <article class="caracteristica">
-        <span class="icono">▣</span>
-        <div>
-            <h3>Noticias Pokémon</h3>
-            <p>Mantente al día de las novedades.</p>
-        </div>
-    </article>
-
-    <article class="caracteristica">
-        <span class="icono">♧</span>
-        <div>
-            <h3>Tu colección</h3>
-            <p>Organiza tus cartas a tu manera.</p>
-        </div>
-    </article>
-
-</section>
-
-<!-- Pie de página -->
-<footer class="pie">
-    <p>PokéPortal · Tu colección Pokémon</p>
-</footer>
-
+        </aside>
+    </main>
+    <footer class="pie">
+        <p><strong>PokéPortal</strong> · Tu colección Pokémon, a tu manera.</p>
+        <p>© 2026 PokéPortal. Proyecto educativo DAW.</p>
+    </footer>
 </body>
+
 </html>
