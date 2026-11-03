@@ -2,6 +2,8 @@
 
 ![Estado](https://img.shields.io/badge/estado-en%20desarrollo-blue)
 
+[![Comprobar PHP](https://github.com/Victorjsu/PracticaPokemon/actions/workflows/ci.yml/badge.svg)](https://github.com/Victorjsu/PracticaPokemon/actions/workflows/ci.yml)
+
 ## 📌 Descripción
 
 PokéPortal es una aplicación web inspirada en el universo Pokémon, desarrollada como proyecto académico para practicar el desarrollo de aplicaciones web del lado del servidor.
