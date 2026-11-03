@@ -25,32 +25,6 @@ input {
 font: inherit;
 }
 
-/* ==============================
-CABECERA Y NAVEGACIÓN
-============================== */
-
-
-.cabecera-index {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    min-height: 82px;
-    padding: 14px 5.5%;
-    gap: 30px;
-    background: #fff;
-    border-bottom: 1px solid #d9dde5;
-    box-sizing: border-box;
-}
-
-.cabecera-index .logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-
 
 /* ==============================
 CONTENIDO PRINCIPAL
