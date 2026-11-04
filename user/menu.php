@@ -14,5 +14,5 @@
     </div>
 
     <a class="enlace-nav" href="noticias.php">Noticias</a>
-    <a class="enlace-cerrar" href="cerrar_sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
+    <a class="enlace-cerrar" href="../includes/cerrar_sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
 </nav>
