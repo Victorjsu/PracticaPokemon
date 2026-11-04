@@ -1,10 +1,14 @@
+<?php
+    session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear cuenta | PokéPortal</title>
-    <link rel="stylesheet" href="../css/estructura.css">
+    <link rel="stylesheet" href="css/estructura.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/registro.css">
 </head>
@@ -25,26 +29,39 @@
                 <p>Regístrate en PokéPortal y empieza a crear tu colección Pokémon.</p>
             </div>
 
-            <form class="formulario-registro" action="includes/insertar_user.php" method="post">
+            <form class="formulario-registro" action="insertar_user.php" method="post">
                 <div class="campo-registro">
                     <label for="nombre_usuario">Nombre de usuario</label>
-                    <input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Ej. Entrenador25" minlength="3" maxlength="30" autocomplete="username" required>
+                    <input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Ej. Entrenador25" minlength="3" maxlength="30" autocomplete="username" required  value="<?php 
+                        if(isset($_SESSION['nombreUser'])){
+                            echo $_SESSION['nombreUser'];
+                        }?>"
+                    >
                 </div>
 
                 <div class="fila-registro">
                     <div class="campo-registro">
                         <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="100" autocomplete="given-name" required>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="100" autocomplete="given-name" required value="<?php 
+                        if(isset($_SESSION['nombre'])){
+                            echo $_SESSION['nombre'];
+                        }?>" >
                     </div>
                     <div class="campo-registro">
                         <label for="apellido">Apellido</label>
-                        <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" maxlength="100" autocomplete="family-name" required>
+                        <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" maxlength="100" autocomplete="family-name" required value="<?php 
+                        if(isset($_SESSION['apellido'])){
+                            echo $_SESSION['apellido'];
+                        }?>">
                     </div>
                 </div>
 
                 <div class="campo-registro">
                     <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" maxlength="255" autocomplete="email" required>
+                    <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" maxlength="255" autocomplete="email" required value="<?php 
+                        if(isset($_SESSION['email'])){
+                            echo $_SESSION['email'];
+                        }?>">
                 </div>
 
                 <div class="fila-registro">
@@ -58,11 +75,15 @@
                     </div>
                 </div>
 
+                    <?php if(isset($_SESSION['error'])){
+                            echo" <div id='error'> <p>".$_SESSION['error']."</p></div>"; }?>
+                
+
                 <button class="boton-registro" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
                 <p class="aviso-registro">Al registrarte, tu cuenta se creará con permisos de usuario. El rol de administrador solo podrá asignarlo el equipo del portal.</p>
             </form>
 
-            <p class="enlace-login">¿Ya tienes una cuenta? <a href="login.php">Inicia sesión</a></p>
+            <p class="enlace-login">¿Ya tienes una cuenta? <a href="index.php">Inicia sesión</a></p>
         </section>
 
         <aside class="decoracion-registro" aria-label="Bienvenida a PokéPortal">

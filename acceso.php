@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    include("conexion.php");
+    include("includes/conexion.php");
 
     $user = $_POST['nombre_usuario'];
     $pass = $_POST['password'];
