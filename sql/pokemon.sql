@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 03-11-2026 a las 11:36:18
+-- Tiempo de generación: 04-11-2026 a las 21:46:44
 -- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Versión de PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -55,6 +55,7 @@ CREATE TABLE `noticia` (
   `titulo` varchar(50) NOT NULL,
   `texto` varchar(500) NOT NULL,
   `tipo` varchar(30) NOT NULL,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp(),
   `id_user` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
@@ -62,8 +63,8 @@ CREATE TABLE `noticia` (
 -- Volcado de datos para la tabla `noticia`
 --
 
-INSERT INTO `noticia` (`id_noticia`, `titulo`, `texto`, `tipo`, `id_user`) VALUES
-(1, '¡Nuevos eventos llegan al mundo Pokémon!', 'Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.', 'Eventos', 3);
+INSERT INTO `noticia` (`id_noticia`, `titulo`, `texto`, `tipo`, `fecha`, `id_user`) VALUES
+(2, '¡Nuevos eventos llegan al mundo Pokémon!', 'Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.\r\n\r\n', 'Evento', '2026-11-04 21:46:28', 3);
 
 -- --------------------------------------------------------
 
@@ -75,7 +76,6 @@ CREATE TABLE `usuario` (
   `id_user` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `apellidos` varchar(100) NOT NULL,
-  `telefono` varchar(15) NOT NULL,
   `password` varchar(255) NOT NULL,
   `nombre_user` varchar(30) NOT NULL,
   `email` varchar(255) NOT NULL,
@@ -87,10 +87,11 @@ CREATE TABLE `usuario` (
 -- Volcado de datos para la tabla `usuario`
 --
 
-INSERT INTO `usuario` (`id_user`, `nombre`, `apellidos`, `telefono`, `password`, `nombre_user`, `email`, `rol`, `bloqueado`) VALUES
-(1, 'Javier', 'Garcia', '67891234', '1234', 'Elpuche', 'javier@gmail.com', 0, 0),
-(2, 'Diego', 'Gregorio', '23523445', '1234', 'digo777', 'diego@gmail.com', 0, 0),
-(3, 'Victor', 'Cedeño', '64232412', '1234', 'victorjsu', 'victor@gmail.com', 1, 0);
+INSERT INTO `usuario` (`id_user`, `nombre`, `apellidos`, `password`, `nombre_user`, `email`, `rol`, `bloqueado`) VALUES
+(1, 'Javier', 'Garcia', '1234', 'Elpuche', 'javier@gmail.com', 0, 1),
+(2, 'Diego', 'Gregorio', '1234', 'digo777', 'diego@gmail.com', 0, 0),
+(3, 'Victor', 'Cedeño', '1234', 'victorjsu', 'victor@gmail.com', 1, 0),
+(14, 'Lucia', 'Catalana', '1234', 'lucy', 'lucia@gmail.com', 0, 0);
 
 --
 -- Índices para tablas volcadas
@@ -115,7 +116,6 @@ ALTER TABLE `noticia`
 --
 ALTER TABLE `usuario`
   ADD PRIMARY KEY (`id_user`),
-  ADD UNIQUE KEY `telefono` (`telefono`),
   ADD UNIQUE KEY `nombre_user` (`nombre_user`),
   ADD UNIQUE KEY `email` (`email`);
 
@@ -133,13 +133,13 @@ ALTER TABLE `carta`
 -- AUTO_INCREMENT de la tabla `noticia`
 --
 ALTER TABLE `noticia`
-  MODIFY `id_noticia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_noticia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Restricciones para tablas volcadas
