@@ -14,20 +14,9 @@
     <a href="inicio.php" class="logo" aria-label="PokéPortal, inicio">
         <span class="pokeball" aria-hidden="true"></span><span>Poké<span class="logo-rojo">Portal</span></span>
     </a>
-    <nav class="navegacion" aria-label="Navegación principal">
-        <a class="enlace-nav" href="inicio.php">Inicio</a>
-        <div class="desplegable">
-            <button class="boton-desplegable" type="button" aria-haspopup="true">Cartas Pokémon <span class="flecha" aria-hidden="true">▾</span></button>
-            <div class="submenu">
-                <a href="cartas.php" aria-current="page">Consultar colección</a>
-                <a href="subir_carta.php">Subir carta</a>
-                <a href="modificar_carta.php">Modificar carta</a>
-                <a href="eliminar_carta.php">Eliminar carta</a>
-            </div>
-        </div>
-        <a class="enlace-nav" href="noticias.php">Noticias</a>
-        <a class="enlace-cerrar" href="cerrar-sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
-    </nav>
+    <!--MENU-->
+    <?php include('menu.php'); ?>
+    
 </header>
 
 <main class="pagina-cartas">
