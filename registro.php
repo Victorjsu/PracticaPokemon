@@ -75,8 +75,8 @@
                     </div>
                 </div>
 
-                    <?php if(isset($_SESSION['error'])){
-                            echo" <div id='error'> <p>".$_SESSION['error']."</p></div>"; }?>
+                <?php if(isset($_SESSION['error'])){
+                        echo" <div id='error'> <p>".$_SESSION['error']."</p></div>"; }?>
                 
 
                 <button class="boton-registro" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>

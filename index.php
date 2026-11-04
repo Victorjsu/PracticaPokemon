@@ -1,3 +1,7 @@
+<?php 
+    session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -24,17 +28,26 @@
                 <h1>Inicia sesión</h1>
                 <p>Accede a tu cuenta y continúa disfrutando de tu colección Pokémon.</p>
             </div>
-            <form class="formulario-login" action="includes/acceso.php" method="post">
+            <form class="formulario-login" action="acceso.php" method="post">
                 <div class="campo-login">
-                    <label for="nombre_usuario">Nombre de usuario o correo electrónico</label>
+                    <label for="nombre_usuario">Nombre de usuario</label>
                     <input type="text" id="nombre_usuario" name="nombre_usuario"
-                        placeholder="Ej. Entrenador25 o nombre@ejemplo.com" autocomplete="username" required>
+                        placeholder="Ej. Entrenador25" autocomplete="username" required value="<?php 
+                        if(isset($_SESSION['nombreUser'])){
+                            echo $_SESSION['nombreUser'];
+                        }?>"
+                        >
                 </div>
                 <div class="campo-login">
                     <label for="password">Contraseña</label>
                     <input type="password" id="password" name="password" placeholder="Introduce tu contraseña"
                         autocomplete="current-password" required>
                 </div>
+
+                <?php if(isset($_SESSION['errorS'])){
+                    echo" <div id='error'> <p>".$_SESSION['errorS']."</p></div>"; }
+                ?>
+
                 <button class="boton-login" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
             </form>
             <p class="enlace-registro">¿Todavía no tienes una cuenta? <a href="registro.php">Crea una cuenta</a></p>
@@ -52,6 +65,15 @@
             </div>
         </aside>
     </main>
+<!--Mensaje para comprobar si el usurio esta guarado-->
+    <script>
+        <?php
+            if(isset($_SESSION['mensaje'])){
+                echo $_SESSION['mensaje'];
+            }
+            
+        ?>
+    </script>
     <footer class="pie">
         <p><strong>PokéPortal</strong> · Tu colección Pokémon, a tu manera.</p>
         <p>© 2026 PokéPortal. Proyecto educativo DAW.</p>
