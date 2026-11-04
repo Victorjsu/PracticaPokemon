@@ -1,4 +1,4 @@
-<?php include("../includes/sesionUser.php") ?>
+<?php include("../includes/sesionUser.php")  ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
