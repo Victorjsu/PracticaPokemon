@@ -24,7 +24,7 @@
                 <h1>Inicia sesión</h1>
                 <p>Accede a tu cuenta y continúa disfrutando de tu colección Pokémon.</p>
             </div>
-            <form class="formulario-login" action="login.php" method="post">
+            <form class="formulario-login" action="includes/acceso.php" method="post">
                 <div class="campo-login">
                     <label for="nombre_usuario">Nombre de usuario o correo electrónico</label>
                     <input type="text" id="nombre_usuario" name="nombre_usuario"
