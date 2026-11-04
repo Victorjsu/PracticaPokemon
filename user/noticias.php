@@ -1,3 +1,5 @@
+<?php include("../includes/sesionUser.php") ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -30,18 +32,7 @@
                     </div>
                 </div>
 
-                <div class="desplegable">
-                    <button class="boton-desplegable" type="button" aria-haspopup="true">
-                        Noticias <span class="flecha" aria-hidden="true">▾</span>
-                    </button>
-                    <div class="submenu">
-                        <a href="noticias.php">Ver noticias</a>
-                        <a href="subir_noticia.php">Subir noticias</a>
-                    </div>
-                </div>
-                
-                <a class="enlace-nav" href="gestionar_user.php">Gestionar usuario</a>
-
+                <a class="enlace-nav" href="noticias.php">Noticias</a>
                 <a class="enlace-cerrar" href="cerrar_sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
             </nav>
         </header>
@@ -62,8 +53,6 @@
                     <p class="meta-noticia"><span>EVENTOS</span> · 02 NOV 2026</p>
                     <h2>¡Nuevos eventos llegan al mundo Pokémon!</h2>
                     <p>Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.</p>
-                    <button type="submit" class="eliminar_noticia">Eliminar</button>
-                    <button type="submit" class="modificar_noticia">Modificar</button>
                 </div>
             </article>
             <article class="tarjeta-noticia">
@@ -74,8 +63,6 @@
                     <p class="meta-noticia"><span>COLECCIÓN</span> · 28 OCT 2026</p>
                     <h2>Consejos para organizar tu colección de cartas</h2>
                     <p>Ordena tus cartas, descubre cuáles tienes y mantén tu colección organizada desde PokéPortal.</p>
-                    <button type="submit" class="eliminar_noticia">Eliminar</button>
-                    <button type="submit" class="modificar_noticia">Modificar</button>
                 </div>
             </article>
             <article class="tarjeta-noticia">
@@ -86,8 +73,7 @@
                     <p class="meta-noticia"><span>COMUNIDAD</span> · 24 OCT 2026</p>
                     <h2>Comparte tu pasión por Pokémon</h2>
                     <p>La comunidad crece cuando compartimos nuestras colecciones y disfrutamos juntos de esta afición.</p>
-                    <button type="submit" class="eliminar_noticia">Eliminar</button>
-                    <button type="submit" class="modificar_noticia">Modificar</button>
+                </div>
             </article>
         </section>
     </main>

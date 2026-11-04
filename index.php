@@ -45,7 +45,9 @@
                 </div>
 
                 <?php if(isset($_SESSION['errorS'])){
-                    echo" <div id='error'> <p>".$_SESSION['errorS']."</p></div>"; }
+                    echo" <div id='error'> <p>".$_SESSION['errorS']."</p></div>";
+                    // borramos la variable de sesion
+                    unset($_SESSION['errorS']); }
                 ?>
 
                 <button class="boton-login" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
@@ -70,6 +72,8 @@
         <?php
             if(isset($_SESSION['mensaje'])){
                 echo $_SESSION['mensaje'];
+                // borramos la variable de sesion
+                unset($_SESSION['mensaje']);
             }
             
         ?>

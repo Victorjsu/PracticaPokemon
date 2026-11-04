@@ -32,16 +32,16 @@
                 // Si es correcta guardamos los datos que nos interese
                 $_SESSION['nombreUser'] = $datosUsuario['nombre_user'];
                 $_SESSION['nombre'] = $datosUsuario['nombre'];
-                $rol = $datosUsuario['rol'];
+                $_SESSION['rol'] = $datosUsuario['rol'];
                 $bloqueo = $datosUsuario['bloqueado'];
     
                 // Comprobamos si el usurio esta bloqueado o no
                 if($bloqueo == 0){
                     // Si no esta bloqueado los redirigimos a sus paginas segun el rol
-                    if($rol == 0){
-                        header("LOCATION:user/inicioUser.html");
-                    } elseif ($rol == 1) {
-                        header("LOCATION:admin/inicioAdmin.html");
+                    if($_SESSION['rol'] == 0){
+                        header("LOCATION:user/inicioUser.php");
+                    } elseif ($_SESSION['rol'] == 1) {
+                        header("LOCATION:admin/inicioAdmin.php");
                     } else {
                         $_SESSION['errorS'] = "Lo sentimos, estas bloqueado temporalmente";
                         header("LOCATION:index.php");

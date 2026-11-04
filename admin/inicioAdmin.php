@@ -1,3 +1,6 @@
+<?php include("../includes/sesionAdmin.php") ?>
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -30,7 +33,18 @@
                     </div>
                 </div>
 
-                <a class="enlace-nav" href="noticias.php">Noticias</a>
+                <div class="desplegable">
+                    <button class="boton-desplegable" type="button" aria-haspopup="true">
+                        Noticias <span class="flecha" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="noticias.php">Ver noticias</a>
+                        <a href="subir_noticia.php">Subir noticias</a>
+                    </div>
+                </div>
+                
+                <a class="enlace-nav" href="gestionar_user.php">Gestionar usuario</a>
+
                 <a class="enlace-cerrar" href="cerrar_sesion.php">Cerrar sesión <span aria-hidden="true">↗</span></a>
             </nav>
         </header>
