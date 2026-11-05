@@ -33,7 +33,7 @@
                         <p class="saludo">¡Hola, <span class="nombre-usuario">Entrenador</span>!</p>
                         <h1 id="titulo-bienvenida">Tu aventura<br><span>continúa aquí.</span></h1>
                         <p class="descripcion">Este es tu espacio para descubrir noticias Pokémon y gestionar tu colección de cartas. ¡Haz que tu Pokédex crezca!</p>
-                        <a class="boton-principal" href="cartas.php">Ver mi colección <span aria-hidden="true">→</span></a>
+                        <button class="boton-principal" href="cartas.php">Ver mi colección <span aria-hidden="true">→</span></button>
                     </div>
 
                     <div class="ilustracion-pokedex" aria-hidden="true">
