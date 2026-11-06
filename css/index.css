@@ -217,10 +217,6 @@ transition: border-color 0.2s, box-shadow 0.2s;
 color: #9298A6;
 }
 
-.campo input {
-    border-color: #3B4CCA;
-    box-shadow: 0 0 0 3px rgba(59, 76, 202, 0.12);
-}
 
 
 /* ==============================

@@ -7,7 +7,7 @@
         </button>
         <div class="submenu">
             <a href="cartas.php">Consultar colección</a>
-            <a href="subir_carta.php">Subir carta</a>
+            <a href="crear_carta.php">Subir carta</a>
             <a href="modificar_carta.php">Modificar carta</a>
             <a href="eliminar_carta.php">Eliminar carta</a>
         </div>
