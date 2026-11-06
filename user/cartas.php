@@ -45,6 +45,31 @@
 
     <section class="rejilla-cartas" aria-label="Mi colección de cartas">
         <!-- Datos e ilustraciones de ejemplo: después se cargarán desde la base de datos. -->
+        <?php
+            include("conexion.php");
+            //Lógica del fichero
+            $consulta="Select * from productos";
+
+            $result=mysqli_query($conn,$consulta);
+
+            while ($row=mysqli_fetch_array($result)){
+                echo "<article class='carta-pokemon' data-tipo='rayo'>
+                            <div class='carta-ilustracion fondo-rayo'><span class='insignia-tipo'>RAYO</span><div class='marco-imagen'><span class='pokemon-placeholder'>⚡</span></div><span class='numero-carta'>N.º 025</span></div>
+                            <div class='datos-carta'><div class='nombre-y-puntos'><h3>Pikachu</h3><span>60 PS</span></div><p class='descripcion-carta'>Pequeño, eléctrico y siempre listo para la aventura.</p><div class='datos-secundarios'><span>Tipo: Rayo</span><span>Cantidad: 1</span></div></div>
+                        </article>";
+                $ruta=$row['imagen'];
+                echo "<strong>Código: </strong>".$row['codigo']."<br>";
+                echo "<strong>Producto: </strong>".$row['producto']."<br>";
+                echo "<strong>Detalles: </strong>".$row['detalle']."<br>";
+                echo "<strong>Precio: </strong>".$row['precio']."€<br>";
+                echo "<strong>Descuento: </strong>".$row['descuento']."%<br>";
+                echo "<img src=$ruta width='250'><br>";
+            }
+
+
+            //Cerramos la conexión
+            mysqli_close($conn);
+        ?>
         <article class="carta-pokemon" data-tipo="rayo">
             <div class="carta-ilustracion fondo-rayo"><span class="insignia-tipo">RAYO</span><div class="marco-imagen"><span class="pokemon-placeholder">⚡</span></div><span class="numero-carta">N.º 025</span></div>
             <div class="datos-carta"><div class="nombre-y-puntos"><h3>Pikachu</h3><span>60 PS</span></div><p class="descripcion-carta">Pequeño, eléctrico y siempre listo para la aventura.</p><div class="datos-secundarios"><span>Tipo: Rayo</span><span>Cantidad: 1</span></div></div>
