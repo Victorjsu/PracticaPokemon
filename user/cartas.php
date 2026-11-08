@@ -1,4 +1,6 @@
-<?php include("../includes/sesionUser.php") ?>
+<?php 
+    include("../includes/sesionUser.php") 
+    ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -45,49 +47,43 @@
 
     <section class="rejilla-cartas" aria-label="Mi colección de cartas">
         <!-- Datos e ilustraciones de ejemplo: después se cargarán desde la base de datos. -->
+        
         <?php
-            include("conexion.php");
             //Lógica del fichero
-            $consulta="Select * from productos";
-
+            include("../includes/conexion.php");
+            $id=$_SESSION['id'];
+            $consulta="SELECT * FROM carta WHERE id_user = '$id'";
             $result=mysqli_query($conn,$consulta);
 
-            while ($row=mysqli_fetch_array($result)){
-                echo "<article class='carta-pokemon' data-tipo='rayo'>
-                            <div class='carta-ilustracion fondo-rayo'><span class='insignia-tipo'>RAYO</span><div class='marco-imagen'><span class='pokemon-placeholder'>⚡</span></div><span class='numero-carta'>N.º 025</span></div>
-                            <div class='datos-carta'><div class='nombre-y-puntos'><h3>Pikachu</h3><span>60 PS</span></div><p class='descripcion-carta'>Pequeño, eléctrico y siempre listo para la aventura.</p><div class='datos-secundarios'><span>Tipo: Rayo</span><span>Cantidad: 1</span></div></div>
-                        </article>";
+            while ($row=mysqli_fetch_array($result)){ 
                 $ruta=$row['imagen'];
-                echo "<strong>Código: </strong>".$row['codigo']."<br>";
-                echo "<strong>Producto: </strong>".$row['producto']."<br>";
-                echo "<strong>Detalles: </strong>".$row['detalle']."<br>";
-                echo "<strong>Precio: </strong>".$row['precio']."€<br>";
-                echo "<strong>Descuento: </strong>".$row['descuento']."%<br>";
-                echo "<img src=$ruta width='250'><br>";
-            }
+        ?>
+            <article class="carta-pokemon" data-tipo="<?php echo $row['tipo']; ?>">
+                <div class="fondo-<?php echo strtolower($row['tipo']); ?>">
 
-
+                    <div class="carta-ilustracion">
+                        <span class="insignia-tipo"><?php echo strtoupper($row['tipo']); ?></span>
+                        <div class="marco-imagen">
+                            <span class="pokemon-placeholder"><img src="<?php echo $ruta; ?>" alt="<?php echo $row['nombre']; ?>"></span>
+                        </div>
+                        <span class="numero-carta"><?php echo $row['id_carta']; ?></span>
+                    </div>
+                    <div class="datos-carta">
+                        <div class="nombre-y-puntos">
+                            <h3><?php echo $row['nombre']; ?></h3>
+                        </div>
+                        <p class="descripcion-carta"><?php echo $row['descripcion']; ?></p>
+                        <div class="datos-secundarios">
+                            <span>Tipo: <?php echo $row['tipo']; ?></span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        <?php }
             //Cerramos la conexión
             mysqli_close($conn);
         ?>
-        <article class="carta-pokemon" data-tipo="rayo">
-            <div class="carta-ilustracion fondo-rayo"><span class="insignia-tipo">RAYO</span><div class="marco-imagen"><span class="pokemon-placeholder">⚡</span></div><span class="numero-carta">N.º 025</span></div>
-            <div class="datos-carta"><div class="nombre-y-puntos"><h3>Pikachu</h3><span>60 PS</span></div><p class="descripcion-carta">Pequeño, eléctrico y siempre listo para la aventura.</p><div class="datos-secundarios"><span>Tipo: Rayo</span><span>Cantidad: 1</span></div></div>
-        </article>
-        <article class="carta-pokemon" data-tipo="fuego">
-            <div class="carta-ilustracion fondo-fuego"><span class="insignia-tipo">FUEGO</span><div class="marco-imagen"><span class="pokemon-placeholder">🔥</span></div><span class="numero-carta">N.º 004</span></div>
-            <div class="datos-carta"><div class="nombre-y-puntos"><h3>Charmander</h3><span>70 PS</span></div><p class="descripcion-carta">Su cola arde con una llama que refleja su energía.</p><div class="datos-secundarios"><span>Tipo: Fuego</span><span>Cantidad: 1</span></div></div>
-        </article>
-        <article class="carta-pokemon" data-tipo="agua">
-            <div class="carta-ilustracion fondo-agua"><span class="insignia-tipo">AGUA</span><div class="marco-imagen"><span class="pokemon-placeholder">💧</span></div><span class="numero-carta">N.º 007</span></div>
-            <div class="datos-carta"><div class="nombre-y-puntos"><h3>Squirtle</h3><span>60 PS</span></div><p class="descripcion-carta">Un Pokémon tranquilo que se protege con su caparazón.</p><div class="datos-secundarios"><span>Tipo: Agua</span><span>Cantidad: 1</span></div></div>
-        </article>
-        <article class="carta-pokemon" data-tipo="tierra">
-            <div class="carta-ilustracion fondo-tierra"><span class="insignia-tipo">TIERRA</span><div class="marco-imagen"><span class="pokemon-placeholder">⛰</span></div><span class="numero-carta">N.º 027</span></div>
-            <div class="datos-carta"><div class="nombre-y-puntos"><h3>Sandshrew</h3><span>70 PS</span></div><p class="descripcion-carta">Se mueve con facilidad entre la arena y la tierra.</p><div class="datos-secundarios"><span>Tipo: Tierra</span><span>Cantidad: 1</span></div></div>
-        </article>
     </section>
-    <p class="aviso-ejemplo">Cartas de ejemplo para la plantilla. En la versión PHP se mostrarán las cartas guardadas por el usuario.</p>
 </main>
 
 <footer class="pie">

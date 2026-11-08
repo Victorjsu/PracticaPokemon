@@ -1,6 +1,7 @@
 <?php include("../includes/sesionUser.php") ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,7 +42,7 @@
                         <p>Añade un nuevo Pokémon a tu colección y sigue completando tu aventura.</p>
                     </div>
 
-                    <form action="crear_carta.php" method="POST" enctype="multipart/form-data">
+                    <form action="insertar_carta.php" method="POST" enctype="multipart/form-data">
 
                         <div class="campo">
                             <label for="nombre">Nombre de la carta</label>
@@ -50,12 +51,12 @@
                                 id="nombre"
                                 name="nombre"
                                 placeholder="Ej. Pikachu"
-                                required
-                            >
+                                required>
                         </div>
 
                         <div class="fila-campos">
 
+                            
                             <div class="campo">
                                 <label for="tipo">Tipo de Pokémon</label>
                                 <select id="tipo" name="tipo" required>
@@ -66,7 +67,7 @@
                                     <option value="rayo">Rayo</option>
                                 </select>
                             </div>
-
+                            
                             <div class="campo">
                                 <label for="generacion">Generación</label>
                                 <select id="generacion" name="generacion" required>
@@ -82,9 +83,19 @@
                                     <option value="9">Generación 9</option>
                                 </select>
                             </div>
-
+                            
                         </div>
-
+                        <div class="campo">
+                            <label for="descripcion">Descripción de la carta</label>
+                            <textarea
+                                id="descripcion"
+                                name="descripcion"
+                                rows="4"
+                                placeholder="Escribe una breve descripción del Pokémon..."
+                                required></textarea>
+                            <small>Describe las características o habilidades de este Pokémon.</small>
+                        </div>
+                        
                         <div class="campo">
                             <label for="imagen">Imagen de la carta</label>
                             <input
@@ -92,8 +103,7 @@
                                 id="imagen"
                                 name="imagen"
                                 accept="image/*"
-                                required
-                            >
+                                required>
                             <small>Selecciona una imagen de tu dispositivo.</small>
                         </div>
 
@@ -126,4 +136,5 @@
     </div>
 
 </body>
+
 </html>

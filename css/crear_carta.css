@@ -188,6 +188,32 @@ body.pagina-crear-carta {
     color: white;
 }
 
+/* CAMPO DE DESCRIPCIÓN */
+
+.campo textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px;
+    border: 1.5px solid #d9dde5;
+    border-radius: 8px;
+    outline: none;
+    color: #202431;
+    background: #fff;
+    font: inherit;
+    font-size: .9rem;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo textarea:focus {
+    border-color: #e53935;
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, .10);
+}
+
+.campo textarea::placeholder {
+    color: #a0a6b2;
+}
+
 /* BOTONES */
 
 .acciones-formulario {

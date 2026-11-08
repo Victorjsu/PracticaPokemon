@@ -32,6 +32,7 @@
                 // Si es correcta guardamos los datos que nos interese
                 $_SESSION['nombreUser'] = $datosUsuario['nombre_user'];
                 $_SESSION['nombre'] = $datosUsuario['nombre'];
+                $_SESSION['id'] = $datosUsuario['id_user'];
                 $_SESSION['rol'] = $datosUsuario['rol'];
                 $bloqueo = $datosUsuario['bloqueado'];
     
