@@ -158,3 +158,55 @@ body.pagina-coleccion {
 .datos-carta{padding:13px}
 .descripcion-carta{min-height:0;font-size:.8rem}
 }
+
+/*Parte de la gestión de las cartas*/
+/* CONTENEDOR DE LOS BOTONES */
+
+.acciones-carta {
+    display: flex;
+    gap: 9px;
+    margin-top: 5px;
+    padding-bottom: 10px;
+}
+
+/* ESTILO GENERAL */
+
+.boton-modificar,
+.boton-eliminar {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 2px solid #202431;
+    border-radius: 8px;
+    font-size: .82rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+/* MODIFICAR */
+
+.boton-modificar {
+    color: #202431;
+    background: #ffde00;
+}
+
+/* ELIMINAR */
+
+.boton-eliminar {
+    color: white;
+    background: #e53935;
+}
+
+/* EFECTO HOVER */
+
+.boton-modificar:hover,
+.boton-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 #202431;
+}
