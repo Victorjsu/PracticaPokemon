@@ -15,7 +15,7 @@ include("../includes/sesionUser.php")
 
 <body class="pagina-coleccion">
     <header class="cabecera">
-        <a href="inicio.php" class="logo" aria-label="PokéPortal, inicio">
+        <a href="inicioUser.php" class="logo" aria-label="PokéPortal, inicio">
             <span class="pokeball" aria-hidden="true"></span><span>Poké<span class="logo-rojo">Portal</span></span>
         </a>
         <!--MENU-->
