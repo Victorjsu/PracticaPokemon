@@ -13,6 +13,8 @@
 
     $consulta = "UPDATE carta SET nombre='$nombre',descripcion='$descripcion',tipo='$tipo',generacion='$generacion' 
     where id_carta='$id' AND id_user='$id_user'";
+
+    
     //ejecutamos la sentencia SQL
     mysqli_query($conn,$consulta);
     //copiamos la imagen que nos ha llegado a su carpeta.

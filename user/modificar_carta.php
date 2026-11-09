@@ -8,12 +8,24 @@
     $consulta="SELECT * FROM carta WHERE id_carta='$id' AND id_user = '$id_user'";
 
     $result=mysqli_query($conn,$consulta);
-	$row=mysqli_fetch_array($result);
+    
+    // Comprobamos si no hay probleamas con el ide de la carta en la url
+    if(mysqli_num_rows($result) > 0){
 
-	$nombre=$row['nombre'];
-	$descripcion=$row['descripcion'];
-	$tipo=$row['tipo'];
-	$generacion=$row['generacion'];
+        $row=mysqli_fetch_array($result);
+
+        $nombre=$row['nombre'];
+        $descripcion=$row['descripcion'];
+        $tipo=$row['tipo'];
+        $generacion=$row['generacion'];
+        
+    } else {
+        echo "<script>
+                alert('Lo sentimos, no se ha encontrado la carta.');
+                window.location.href = 'gestionar_carta.php';
+            </script>";
+    }
+
 
 ?>
 <!DOCTYPE html>
@@ -22,7 +34,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear carta | PokéPortal</title>
+    <title>Modificar carta | PokéPortal</title>
 
     <link rel="stylesheet" href="../css/estructura.css">
     <link rel="stylesheet" href="../css/index.css">
@@ -54,9 +66,9 @@
                 <div class="formulario-contenido">
 
                     <div class="titulo-formulario">
-                        <p class="etiqueta-crear">✦ MODICACIÓN DE TU COLECCIÓN</p>
+                        <p class="etiqueta-crear">✦ MODICAFIÓN DE TU COLECCIÓN</p>
                         <h1>Modifica tu <span>carta</span></h1>
-                        <p>Actuliza los datos de tu Pokémon y manten al día a tu colección.</p>
+                        <p>Actuliza los datos de tu Pokémon y mantéen al día a tu colección.</p>
                     </div>
 
                     <form action="update_carta.php" method="POST">

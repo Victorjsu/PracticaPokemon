@@ -85,7 +85,7 @@ include("../includes/sesionUser.php")
 
                         <div class="acciones-carta">
                             <a href="modificar_carta.php?id_carta=<?php echo $row['id_carta']; ?>" class="boton-modificar">Modificar</a>
-                            <a href="borrar_carta.php?id_carta=<?php echo $row['id_carta']; ?>" class="boton-eliminar">Eliminar</a>
+                            <a href="borrar_carta.php?id_carta=<?php echo $row['id_carta']; ?>" class="boton-eliminar" onclick="return confirm('¿Estás seguro de que quieres eliminar esta carta?');">Eliminar</a>
                         </div>
                     </div>
                 </article>
