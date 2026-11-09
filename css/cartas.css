@@ -11,6 +11,64 @@ body.pagina-coleccion {
     background-attachment:fixed;
 }
 
+/* FONDOS ANIMADOS POKÉPORTAL */
+
+body.pagina-coleccion {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Capa de animación */
+
+body.pagina-coleccion::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity .5s;
+}
+
+/* FUEGO */
+
+body.pagina-coleccion.fuego::before {
+    background-image:
+        linear-gradient(rgba(20, 5, 5, .55), rgba(20, 5, 5, .55)),
+        url("../fondos/fuego.gif");
+    opacity: .55;
+}
+
+/* AGUA */
+
+body.pagina-coleccion.agua::before {
+    background-image:
+        linear-gradient(rgba(5, 20, 40, .55), rgba(5, 20, 40, .55)),
+        url("../fondos/agua.gif");
+    opacity: .55;
+}
+
+/* RAYO */
+
+body.pagina-coleccion.rayo::before {
+    background-image:
+        linear-gradient(rgba(10, 15, 35, .55), rgba(10, 15, 35, .55)),
+        url("../fondos/rayo.gif");
+    opacity: .55;
+}
+
+/* TIERRA */
+
+body.pagina-coleccion.tierra::before {
+    background-image:
+        linear-gradient(rgba(35, 20, 5, .55), rgba(35, 20, 5, .55)),
+        url("../fondos/tierra.gif");
+    opacity: .55;
+}
+
 /* Portada */
 .pagina-cartas{width:min(1120px,91%);margin:30px auto 42px}
 .portada-coleccion{position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:210px;padding:28px 34px;overflow:hidden;background:#FFF;border:1.5px solid #D9DDE5;border-left:5px solid #E53935;border-radius:15px;box-shadow:5px 5px 0 #E5BD00}
@@ -207,6 +265,91 @@ body.pagina-coleccion {
 
 .boton-modificar:hover,
 .boton-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 #202431;
+}
+
+/* FILTROS SELECCIONADOS */
+
+.filtro-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    color: #3C4352;
+    background: #FFF;
+    border: 1px solid #D9DDE5;
+    border-radius: 9px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filtro-tipo:hover {
+    transform: translateY(-2px);
+    border-color: #202431;
+}
+
+.filtro-tipo.seleccionado {
+    color: #202431;
+    background: #FFF5B8;
+    border-color: #202431;
+    box-shadow: 2px 2px 0 #FFDE00;
+}
+
+/* MENSAJE SIN CARTAS */
+
+.sin-cartas {
+    grid-column: 1 / -1;
+    padding: 45px 25px;
+    text-align: center;
+    background: #FFF;
+    border: 2px solid #202431;
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 #FFDE00;
+}
+
+.icono-sin-cartas {
+    display: inline-grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 12px;
+    color: #202431;
+    background: #FFF5B8;
+    border: 2px solid #202431;
+    border-radius: 50%;
+    font-size: 1.8rem;
+}
+
+.sin-cartas h2 {
+    margin: 0 0 10px;
+    color: #202431;
+}
+
+.sin-cartas p {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    color: #687083;
+    line-height: 1.6;
+}
+
+.boton-anadir {
+    display: inline-block;
+    padding: 11px 18px;
+    color: #202431;
+    background: #FFDE00;
+    border: 2px solid #202431;
+    border-radius: 8px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.boton-anadir:hover {
     transform: translateY(-2px);
     box-shadow: 3px 3px 0 #202431;
 }
