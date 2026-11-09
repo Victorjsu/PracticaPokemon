@@ -12,12 +12,12 @@
 </head>
 <body>
     <header class="cabecera">
-            <a href="inicio.php" class="logo" aria-label="PokéPortal, inicio">
+            <a href="inicioUser.php" class="logo" aria-label="PokéPortal, inicio">
                 <span class="pokeball" aria-hidden="true"></span>
                 <span>Poké<span class="logo-rojo">Portal</span></span>
             </a>
 
-            <<!--MENU-->
+            <!--MENU-->
             <?php include('menu.php'); ?>
             
         </header>
@@ -30,36 +30,26 @@
         </section>
 
         <section class="listado-noticias" aria-label="Noticias publicadas">
+
+            <?php
+                //Lógica del fichero
+                include("../includes/conexion.php");
+                $consulta="SELECT * FROM noticia ORDER BY fecha DESC";
+                $result=mysqli_query($conn,$consulta);
+
+                while ($row=mysqli_fetch_array($result)){ 
+            ?>
             <article class="tarjeta-noticia">
-                <div class="imagen-noticia imagen-evento" aria-hidden="true">
-                    <span class="pokeball-noticia"></span><span class="etiqueta-imagen">EVENTOS</span>
+                <div class="imagen-noticia imagen-<?php echo strtolower($row['tipo']); ?>" aria-hidden="true">
+                    <span class="pokeball-noticia"></span><span class="etiqueta-imagen"><?php echo strtoupper($row['tipo']); ?></span>
                 </div>
                 <div class="contenido-noticia">
-                    <p class="meta-noticia"><span>EVENTOS</span> · 02 NOV 2026</p>
-                    <h2>¡Nuevos eventos llegan al mundo Pokémon!</h2>
-                    <p>Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.</p>
+                    <p class="meta-noticia"><span><?php echo strtoupper($row['tipo']);?></span> · <?php echo date("d M Y", strtotime($row['fecha'])); ?></p>
+                    <h2><?php echo $row['titulo']; ?></h2>
+                    <p><?php echo $row['texto']; ?></p>
                 </div>
             </article>
-            <article class="tarjeta-noticia">
-                <div class="imagen-noticia imagen-cartas" aria-hidden="true">
-                    <span class="estrella-noticia">★</span><span class="etiqueta-imagen">COLECCIÓN</span>
-                </div>
-                <div class="contenido-noticia">
-                    <p class="meta-noticia"><span>COLECCIÓN</span> · 28 OCT 2026</p>
-                    <h2>Consejos para organizar tu colección de cartas</h2>
-                    <p>Ordena tus cartas, descubre cuáles tienes y mantén tu colección organizada desde PokéPortal.</p>
-                </div>
-            </article>
-            <article class="tarjeta-noticia">
-                <div class="imagen-noticia imagen-comunidad" aria-hidden="true">
-                    <span class="comunidad-icono">✦</span><span class="etiqueta-imagen">COMUNIDAD</span>
-                </div>
-                <div class="contenido-noticia">
-                    <p class="meta-noticia"><span>COMUNIDAD</span> · 24 OCT 2026</p>
-                    <h2>Comparte tu pasión por Pokémon</h2>
-                    <p>La comunidad crece cuando compartimos nuestras colecciones y disfrutamos juntos de esta afición.</p>
-                </div>
-            </article>
+            <?php } ?>
         </section>
     </main>
 
