@@ -1,5 +1,5 @@
 <?php 
-    include("../includes/sesionUser.php");
+    include("../includes/sesionAdmin.php");
 
     $id=$_GET['id_carta'];
     include("../includes/conexion.php");
