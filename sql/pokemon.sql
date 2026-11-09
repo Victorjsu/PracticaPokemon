@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 04-11-2026 a las 21:46:44
+-- Tiempo de generación: 09-11-2026 a las 20:30:00
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -30,6 +30,7 @@ SET time_zone = "+00:00";
 CREATE TABLE `carta` (
   `id_carta` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
+  `descripcion` varchar(500) NOT NULL,
   `tipo` varchar(30) NOT NULL,
   `generacion` int(11) NOT NULL,
   `id_user` int(11) NOT NULL,
@@ -40,9 +41,12 @@ CREATE TABLE `carta` (
 -- Volcado de datos para la tabla `carta`
 --
 
-INSERT INTO `carta` (`id_carta`, `nombre`, `tipo`, `generacion`, `id_user`, `imagen`) VALUES
-(1, 'pikachu', 'Rayo', 1, 2, 'pokemon01.png'),
-(2, 'charizar', 'fuego', 1, 1, 'pokemon01.png');
+INSERT INTO `carta` (`id_carta`, `nombre`, `descripcion`, `tipo`, `generacion`, `id_user`, `imagen`) VALUES
+(7, 'Pikachu', 'Pikachu es una criatura de Pokémon con aspecto de pequeño roedor y cuerpo cubierto de pelaje amarillo.', 'rayo', 1, 2, '../img/6af08e914e253.jpg'),
+(8, 'Arcanine', 'Arcanine es un conocido Pokémon de tipo Fuego introducido en la primera generación, que evoluciona de Growlithe al exponerlo a una Piedra Fuego', 'fuego', 1, 3, '../img/6af21cb090bbf.jpg'),
+(9, 'Donphan', 'Se le clasifica como el Pokémon Coraza debido a la armadura rocosa y dura que recorre su espalda y su trompa.', 'tierra', 2, 3, '../img/6af21d3342b2e.jpg'),
+(10, 'Pikachu', 'Pikachu es un Pokémon de tipo Eléctrico introducido en la primera generación. Es el ícono global y la mascota oficial de la franquicia Pokémon. ', 'rayo', 1, 3, '../img/6af21da3e2f7f.jpg'),
+(11, 'Articuno del Team Rocket', 'Es capaz de congelar la humedad del aire con el batir de sus alas, provocando fuertes ventiscas a su paso.', 'agua', 1, 3, '../img/6af21ec336c25.jpg');
 
 -- --------------------------------------------------------
 
@@ -64,7 +68,9 @@ CREATE TABLE `noticia` (
 --
 
 INSERT INTO `noticia` (`id_noticia`, `titulo`, `texto`, `tipo`, `fecha`, `id_user`) VALUES
-(2, '¡Nuevos eventos llegan al mundo Pokémon!', 'Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.\r\n\r\n', 'Evento', '2026-11-04 21:46:28', 3);
+(2, '¡Nuevos eventos llegan al mundo Pokémon!', 'Descubre los próximos eventos y prepárate para disfrutar de nuevas aventuras junto a tus Pokémon favoritos.\r\n\r\n', 'Evento', '2026-11-04 21:46:28', 3),
+(3, 'Comparte tu pasión por Pokémon', 'La comunidad crece cuando compartimos nuestras colecciones y disfrutamos juntos de esta afición.', 'Comunidad', '2026-11-09 18:03:57', 3),
+(4, 'Consejos para organizar tu colección de cartas', 'Ordena tus cartas, descubre cuáles tienes y mantén tu colección organizada desde PokéPortal.', 'Cartas', '2026-11-09 18:03:57', 3);
 
 -- --------------------------------------------------------
 
@@ -127,13 +133,13 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de la tabla `carta`
 --
 ALTER TABLE `carta`
-  MODIFY `id_carta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_carta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `noticia`
 --
 ALTER TABLE `noticia`
-  MODIFY `id_noticia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_noticia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`
