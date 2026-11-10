@@ -89,27 +89,55 @@ body {
     .enlace-nav, .boton-desplegable, .enlace-cerrar { padding:8px 9px; font-size:.84rem; }
 }
 
-/* Bóton de eleminar y modificar noticia */
-.eliminar_noticia{
-    background:#FBE8E7; 
-    border-color:#202431; 
-    box-shadow:3px 3px 0 rgba(229,57,53,.35);
-    margin-top: 10px;
-    margin-right: 5px;
-    border-radius: 6px;
-}
-.eliminar_noticia:hover{
-    background:#E53935; 
-    color:#FFF;
+/*Parte de la gestión de las noticias*/
+/* CONTENEDOR DE LOS BOTONES */
+
+.acciones-noticia {
+    display: inline-block;
+    gap: 9px;
+    margin-top: 5px;
+    padding-bottom: 10px;
+
 }
 
-.modificar_noticia{
-    background:#FFFBE5; 
-    border-color:#202431; 
-    box-shadow:3px 3px 0 rgba(255,222,0,.45);
-    margin-top: 10px;
-    border-radius: 6px;
+/* ESTILO GENERAL */
+
+.boton-modificar,
+.boton-eliminar {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 2px solid #202431;
+    border-radius: 8px;
+    font-size: .82rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
 }
-.modificar_noticia:hover{
-    background:#FFDE00;
+
+/* MODIFICAR */
+
+.boton-modificar {
+    color: #202431;
+    background: #ffde00;
+}
+
+/* ELIMINAR */
+
+.boton-eliminar {
+    color: white;
+    background: #e53935;
+}
+
+/* EFECTO HOVER */
+
+.boton-modificar:hover,
+.boton-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 #202431;
 }

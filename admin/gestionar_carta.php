@@ -35,21 +35,7 @@ include("../includes/sesionAdmin.php")
                 <i class="destello destello-uno">✦</i><i class="destello destello-dos">✧</i>
             </div>
         </section>
-
-        <section class="controles-coleccion" aria-label="Filtros de la colección">
-            <div>
-                <h2>Mis cartas</h2>
-                <p>Selecciona un tipo para explorar tu colección.</p>
-            </div>
-            <div class="filtros-tipo" role="group" aria-label="Filtrar cartas por tipo">
-                <button class="filtro-tipo seleccionado" type="button" data-tipo="todos" aria-pressed="true">Todas</button>
-                <button class="filtro-tipo" type="button" data-tipo="tierra" aria-pressed="false"><span>●</span> Tierra</button>
-                <button class="filtro-tipo" type="button" data-tipo="fuego" aria-pressed="false"><span>●</span> Fuego</button>
-                <button class="filtro-tipo" type="button" data-tipo="agua" aria-pressed="false"><span>●</span> Agua</button>
-                <button class="filtro-tipo" type="button" data-tipo="rayo" aria-pressed="false"><span>●</span> Rayo</button>
-            </div>
-        </section>
-
+        
         <section class="rejilla-cartas" aria-label="Mi colección de cartas">
             <!-- Datos e ilustraciones de ejemplo: después se cargarán desde la base de datos. -->
 

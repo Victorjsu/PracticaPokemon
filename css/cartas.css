@@ -100,7 +100,7 @@ body.pagina-coleccion.tierra::before {
 .filtro-tipo[data-tipo="rayo"] span{color:#D6AC00}
 
 /* Cartas */
-.rejilla-cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.rejilla-cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px; margin-top: 50px;}
 .carta-pokemon {
     position: relative;
     isolation: isolate;
