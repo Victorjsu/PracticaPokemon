@@ -48,7 +48,7 @@
                     <h2><?php echo $row['titulo']; ?></h2>
                     <p><?php echo $row['texto']; ?></p>
                     <div class="acciones-noticia">
-                            <a href="modificar_noticia.php?id_noticica=<?php echo $row['id_noticia']; ?>" class="boton-modificar">Modificar</a>
+                            <a href="modificar_noticia.php?id_noticia=<?php echo $row['id_noticia']; ?>" class="boton-modificar">Modificar</a>
                             <a href="borrar_noticia.php?id_noticia=<?php echo $row['id_noticia']; ?>" class="boton-eliminar" onclick="return confirm('¿Estás seguro de que quieres eliminar esta noticia?');">Eliminar</a>
                     </div>
                 </div>
