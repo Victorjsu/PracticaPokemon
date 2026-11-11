@@ -3,6 +3,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,20 +12,21 @@
     <link rel="stylesheet" href="../css/index.css">
     <link rel="stylesheet" href="../css/gestionar_user.css">
 </head>
+
 <body>
-    
+
     <div class="admin-bar">
         <span class="admin-dot"></span>
         <span>POKÉPORTAL · ÁREA DE ADMINISTRACIÓN</span>
     </div>
     <header class="cabecera">
         <a href="inicio.php" class="logo" aria-label="PokéPortal, inicio">
-                <span class="pokeball" aria-hidden="true"></span>
-                <span>Poké<span class="logo-rojo">Portal</span></span>
+            <span class="pokeball" aria-hidden="true"></span>
+            <span>Poké<span class="logo-rojo">Portal</span></span>
         </a>
         <!--MENU-->
         <?php include('menu.php'); ?>
-    
+
     </header>
 
     <main class="container">
@@ -43,51 +45,76 @@
         </section>
 
         <!-- Usuarios ficticios para mostrar la maqueta -->
-        <section class="user-grid" aria-label="Usuarios de ejemplo">
-            <article class="user-card">
-                <div class="user-info">
-                    <div class="user-heading">
-                        <h2>Ash25</h2>
-                        <span class="status active-status"><span class="status-dot"></span>Activo</span>
-                    </div>
-                    <p>Cuenta de usuario</p>
-                </div>
-                <div class="actions">
-                    <button type="button" class="btn btn-neutral">Ver datos</button>
-                    <button type="button" class="btn btn-neutral">Gestionar cartas</button>
-                    <button type="button" class="btn btn-block">Bloquear</button>
-                </div>
-            </article>
 
-            <article class="user-card">
-                <div class="user-info">
-                    <div class="user-heading">
-                        <h2>Misty10</h2>
-                        <span class="status active-status"><span class="status-dot"></span>Activo</span>
-                    </div>
-                    <p>Cuenta de usuario</p>
-                </div>
-                <div class="actions">
-                    <button type="button" class="btn btn-neutral">Ver datos</button>
-                    <button type="button" class="btn btn-neutral">Gestionar cartas</button>
-                    <button type="button" class="btn btn-block">Bloquear</button>
-                </div>
-            </article>
+        <?php
+        include("../includes/conexion.php");
 
-            <article class="user-card">
-                <div class="user-info">
-                    <div class="user-heading">
-                        <h2>Brock01</h2>
-                        <span class="status blocked-status"><span class="status-dot"></span>Bloqueado</span>
-                    </div>
-                    <p>Cuenta de usuario</p>
-                </div>
-                <div class="actions">
-                    <button type="button" class="btn btn-neutral">Ver datos</button>
-                    <button type="button" class="btn btn-neutral">Gestionar cartas</button>
-                    <button type="button" class="btn btn-unblock">Desbloquear</button>
-                </div>
-            </article>
+        // Obtenemos el ID del administrador conectado
+        $id = $_SESSION['id'];
+
+        // Consultamos todos los usuarios excepto el administrador actual
+        $consulta = "SELECT * FROM usuario WHERE id_user != '$id'";
+        $result = mysqli_query($conn, $consulta);
+        ?>
+
+        <section class="user-grid" aria-label="Usuarios registrados">
+
+            <?php
+            if (mysqli_num_rows($result) > 0) {
+
+                while ($row = mysqli_fetch_array($result)) {
+
+                    $nombre = $row['nombre_user'];
+                    $bloqueado = $row['bloqueado'];
+                    $id_user = $row['id_user'];
+            ?>
+
+                    <article class="user-card">
+                        <div class="user-info">
+                            <div class="user-heading">
+                                <h2><?php echo $nombre; ?></h2>
+                                <?php
+                                if ($bloqueado == 0) {
+                                ?>
+                                    <span class="status active-status">
+                                        <span class="status-dot"></span>
+                                        Activo
+                                    </span>
+                                <?php
+                                } else {
+                                ?>
+                                    <span class="status blocked-status">
+                                        <span class="status-dot"></span>
+                                        Bloqueado
+                                    </span>
+                                <?php
+                                }
+                                ?>
+                            </div>
+                            <p>Cuenta de usuario</p>
+                        </div>
+
+                        <div class="actions">
+                            <button type="button" class="btn btn-neutral">Ver datos</button>
+                            <button type="button" class="btn btn-neutral">Gestionar cartas</button>
+                            <?php
+                            if ($bloqueado == 0) {
+                            ?>
+                                <a href="bloquear_user.php?id_user=<?php echo $id_user; ?>" class="btn btn-block">Bloquear</a>
+                            <?php
+                            } else {
+                            ?>
+                                <a href="bloquear_user.php?id_user=<?php echo $id_user; ?>" class="btn btn-unblock">Desbloquear</a>
+                            <?php
+                            }
+                            ?>
+                        </div>
+                    </article>
+
+                <?php
+                }}
+                mysqli_close($conn);
+            ?>
         </section>
     </main>
 
@@ -96,4 +123,5 @@
         <p>© 2026 PokéPortal. Proyecto educativo DAW.</p>
     </footer>
 </body>
+
 </html>
