@@ -1,17 +1,14 @@
 <?php
-    session_start();
     //Estableciendo la conexión
     include("../includes/conexion.php");
     //recogida de datos
-    $id_user = $_SESSION['id'];
     $id=$_POST['id_noticia'];
     $titulo=$_POST['titulo'];
     $texto = $_POST['texto'];
 	$tipo=$_POST['tipo'];
 
-    $consulta = "UPDATE noticia SET titulo='$titulo',texto='$texto,'tipo='$tipo' 
-    where id_noticia='$id' AND id_user='$id_user'";
-
+    $consulta = "UPDATE noticia SET titulo='$titulo',texto='$texto',tipo='$tipo' 
+    where id_noticia='$id'";
     
     //ejecutamos la sentencia SQL
     mysqli_query($conn,$consulta);
