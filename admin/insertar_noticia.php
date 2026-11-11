@@ -10,7 +10,7 @@
         $id=$_SESSION['id'];
 
         $consulta = "INSERT INTO noticia (titulo,texto,tipo,id_user) 
-        VALUES ('$titulo','$tipo','$id')";
+        VALUES ('$titulo','$texto','$tipo','$id')";
         //ejecutamos la sentencia SQL
         mysqli_query($conn,$consulta);
         //copiamos la imagen que nos ha llegado a su carpeta.
