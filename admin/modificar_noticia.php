@@ -64,11 +64,12 @@
 
                     <div class="titulo-formulario">
                         <p class="etiqueta-crear">✦ NOVEDADES DE POKÉPORTAL</p>
-                        <h1>Publicar nueva <span>noticia</span></h1>
-                        <p>Comparte las últimas novedades, eventos y noticias con la comunidad Pokémon.</p>
+                        <h1><span>Modifica</span> la noticia</h1>
                     </div>
 
                     <form action="update_noticia.php" method="POST">
+
+                        <input type="hidden" name="id_noticia" value="<?php echo $id; ?>">
 
                         <div class="campo">
                             <label for="titulo">Título de la noticia</label>
