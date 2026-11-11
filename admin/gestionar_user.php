@@ -96,7 +96,7 @@
 
                         <div class="actions">
                             <a href="ver_user.php?id_user=<?php echo $id_user; ?>" class="btn btn-neutral"> Ver datos</a>
-                            <button type="button" class="btn btn-neutral">Gestionar cartas</button>
+                            <a href="gestion_cartas_user.php?id_user=<?php echo $id_user; ?>" class="btn btn-neutral"> Gestionar cartas</a>
                             <?php
                             if ($bloqueado == 0) {
                             ?>

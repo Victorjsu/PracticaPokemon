@@ -66,6 +66,7 @@ include("../includes/sesionAdmin.php")
                             <p class="descripcion-carta"><?php echo $row['descripcion']; ?></p>
                             <div class="datos-secundarios">
                                 <span>Tipo: <?php echo $row['tipo']; ?></span>
+                                <span>Generación: <?php echo $row['generacion']; ?></span>
                             </div>
                         </div>
 
